@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактор политики | eventide</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">eventide</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Переключатель навигации">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="index.html">Устройства</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="groups.html">Группы</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="policies.html">Политики</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mb-5">
+    <div class="mb-3">
+        <a href="policies.html" class="text-decoration-none">← Назад к политикам</a>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-end mb-4">
+        <h2 id="policy-header" class="mb-1">Новая политика</h2>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5 class="card-title mb-4">Базовые настройки</h5>
+                    <form id="policy-form">
+                        <div class="row mb-3">
+                            <div class="col-md-8">
+                                <label for="pol-name" class="form-label">Название политики</label>
+                                <input type="text" class="form-control" id="pol-name" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="pol-priority" class="form-label">Приоритет</label>
+                                <input type="number" class="form-control" id="pol-priority" value="0" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="pol-type" class="form-label">Тип политики</label>
+                            <select class="form-select" id="pol-type" required>
+                                <option value="" selected disabled>Выберите категорию...</option>
+                                <option value="password_policy">Парольная политика</option>
+                                <option value="restrictions">Ограничения устройства</option>
+                                <option value="kiosk_mode">Режим киоска</option>
+                            </select>
+                        </div>
+
+                        <h5 class="card-title mb-3 border-top pt-3">Параметры</h5>
+                        <div id="dynamic-payload-container" class="mb-4 text-muted">
+                            Выберите тип политики для настройки параметров.
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" id="btn-save-policy">Сохранить политику</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body p-0">
+                    <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+                        <h5 class="card-title mb-0">Назначения</h5>
+                        <button class="btn btn-sm btn-outline-primary" id="btn-add-assignment" disabled>Добавить</button>
+                    </div>
+                    <ul class="list-group list-group-flush" id="assignments-list">
+                        <li class="list-group-item text-muted text-center py-3">Сначала сохраните политику</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="addAssignmentModal" tabindex="-1" aria-labelledby="addAssignmentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addAssignmentModalLabel">Назначить политику</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+            </div>
+            <div class="modal-body">
+                <form id="assignment-form">
+                    <div class="mb-3">
+                        <label for="assign-type" class="form-label">Тип назначения</label>
+                        <select class="form-select" id="assign-type" required>
+                            <option value="" disabled selected>Выберите тип...</option>
+                            <option value="group">Группа устройств</option>
+                            <option value="device">Конкретное устройство</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="assign-target" class="form-label">Цель</label>
+                        <select class="form-select" id="assign-target" required disabled>
+                            <option value="" disabled selected>Сначала выберите тип</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                <button type="submit" form="assignment-form" class="btn btn-primary">Назначить</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/policy.js"></script>
+</body>
+</html>

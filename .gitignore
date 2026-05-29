@@ -1,0 +1,13 @@
+.DS_Store
+**/.DS_Store
+local.properties
+.gradle/
+build/
+app/build/
+.idea/
+*.iml
+*.log
+*.jks
+*.keystore
+*.p12
+*.pem

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Авторизация | eventide</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <style>
+        body, html {
+            height: 100%;
+            background-color: #f8f9fa;
+        }
+
+        .login-container {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            background-color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+    <div class="login-card">
+
+        <div id="error-alert" class="alert alert-danger d-none" role="alert"></div>
+
+        <form id="login-form">
+            <div class="mb-3">
+                <label for="username" class="form-label">Пользователь</label>
+                <input type="text" class="form-control" id="username" required autocomplete="username">
+            </div>
+            <div class="mb-4">
+                <label for="password" class="form-label">Пароль</label>
+                <input type="password" class="form-control" id="password" required autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn btn-primary w-100" id="login-btn">Войти</button>
+        </form>
+    </div>
+</div>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

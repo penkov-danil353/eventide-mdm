@@ -1,0 +1,6 @@
+# DOMAIN = 'http://192.168.1.119'
+# MONGO_STRING = 'mongodb://localhost:27017'
+DOMAIN = 'https://eventide.pw'
+MONGO_STRING = 'mongodb://eventide:TRJ89w02%3DBE%5EM(c@127.0.0.1:27626/?authSource=admin'
+DEVICE_SECRET_KEY = 'secret-key-for-devices'
+WEB_SECRET_KEY = 'secret-key-for-web'
